@@ -50,12 +50,6 @@
     },
     "plugins": [
       [
-        "onesignal-expo-plugin",
-        {
-          "mode": "production"
-        }
-      ],
-      [
         "expo-build-properties",
         {
           "ios": {
@@ -78,15 +72,6 @@
           "experimental": {
             "ios": {
               "appExtensions": [
-                {
-                  "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.gumbrusty.rkos.OneSignalNotificationServiceExtension",
-                  "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.gumbrusty.rkos.onesignal"
-                    ]
-                  }
-                }
               ]
             }
           }
