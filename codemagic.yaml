@@ -30,8 +30,10 @@ workflows:
         script: |
           echo "Copying entitlements files..."
           cp GummyBurst.entitlements ios/GummyBurst/GummyBurst.entitlements
+          cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
           echo "Copied entitlements files:"
           ls -l ios/GummyBurst/GummyBurst.entitlements
+          ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
       - name: Set Info.plist values
         script: |
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
@@ -46,7 +48,7 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 2
+          agvtool new-version -all 3
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \

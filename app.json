@@ -59,9 +59,9 @@
         }
       ],
       [
-        "expo-tracking-transparency",
+        "onesignal-expo-plugin",
         {
-          "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
+          "mode": "production"
         }
       ]
     ],
@@ -72,6 +72,15 @@
           "experimental": {
             "ios": {
               "appExtensions": [
+                {
+                  "targetName": "OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.roaapetsaap.OneSignalNotificationServiceExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.roaapetsaap.onesignal"
+                    ]
+                  }
+                }
               ]
             }
           }
