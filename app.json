@@ -2,7 +2,7 @@
   "expo": {
     "name": "Gummy Burst",
     "slug": "gummyburst",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
     "icon": "./assets/iconIos.png",
     "userInterfaceStyle": "light",
@@ -24,9 +24,6 @@
           },
           {
             "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
-          },
-          {
-            "SKAdNetworkIdentifier": "eqhxz8m8av.skadnetwork"
           }
         ]
       },
@@ -40,7 +37,7 @@
         "foregroundImage": "./assets/iconIos.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.gumbrusty.rkos.fasgwgw",
+      "package": "com.gumbrusty.rkos",
       "permissions": [
         "com.google.android.gms.permission.AD_ID"
       ]
@@ -74,10 +71,10 @@
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.roaapetsaap.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.gumbrusty.rkos.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.roaapetsaap.onesignal"
+                      "group.com.gumbrusty.rkos.onesignal"
                     ]
                   }
                 }
@@ -90,7 +87,7 @@
     "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "gummyburst"
+        "expo-channel-name": "gummyburst" 
       },
       "url": "https://u.expo.dev/e3841529-de4f-4857-a5ac-c49b28456c1b"
     }

@@ -35,14 +35,13 @@ public class MyModule: Module {
     // Enables the module to be used as a native view. Definition components that are accepted as part of the
     // view definition: Prop, Events.
     View(MyModuleView.self) {
-            Prop("url") { (view: MyModuleView, url: URL) in
-              if view.webView.url != url {
-                view.webView.load(URLRequest(url: url))
-              }
-            }
-
-            Events("onLoad")
+        Prop("url") { (view: MyModuleView, url: URL) in
+          if view.webView.url != url {
+            view.webView.load(URLRequest(url: url))
+          }
         }
 
+        Events("onLoad")
+    }
   }
 }
