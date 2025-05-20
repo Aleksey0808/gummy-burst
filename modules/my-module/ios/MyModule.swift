@@ -19,7 +19,7 @@ public class MyModule: Module {
     Events("onChange")
 
     // Defines a JavaScript synchronous function that runs the native code on the JavaScript thread.
-    Function("hello") {
+     Function("hello") {
       return "Hello world! 👋"
     }
 

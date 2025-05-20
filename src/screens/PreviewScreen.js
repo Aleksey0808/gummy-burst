@@ -7,6 +7,7 @@ import {
   Dimensions,
   ImageBackground,
   Image,
+  ActivityIndicator
 } from 'react-native';
 import * as Updates from "expo-updates";
 import { useFont } from '../context/FontContext';
@@ -15,7 +16,20 @@ import * as Progress from 'react-native-progress';
 const PreviewScreen = ({ navigation }) => {
   const fonts = useFont();
   const [progress, setProgress] = useState(0);
-  
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 1) {
+          clearInterval(interval); 
+          return 1;
+        }
+        return prev + 0.1; 
+      });
+    }, 550);
+
+    return () => clearInterval(interval); 
+  }, []);
   
   async function updatetext() {
     const res = await Updates.checkForUpdateAsync();
@@ -30,46 +44,32 @@ const PreviewScreen = ({ navigation }) => {
   }, []);
 
   useEffect(() => {
-      const interval = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 1) {
-            clearInterval(interval); 
-            return 1;
-          }
-          return prev + 0.1; 
-        });
-      }, 550);
-  
-      return () => clearInterval(interval); 
-    }, []);
-
-  useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.navigate('Welcome');
+      navigation.navigate('Home');
     }, 6000);
 
     return () => clearTimeout(timer);
   }, [navigation]);
 
   return (
-       <ImageBackground
-                 source={require('../../assets/splash.png')}
-                 style={styles.backgroundImg}
-               >
-                 <View style={styles.progressContainer}>
-                   <Progress.Bar
-                     progress={progress} 
-                     width={150} 
-                     height={15}
-                     color="#FE51AA" 
-                     unfilledColor="#fff" 
-                     borderWidth={3} 
-                     borderColor='#FCBF37'
-                     borderRadius={20} 
-                     animated={true} 
-                   />
-                 </View>
-               </ImageBackground>
+    <ImageBackground
+      source={require('../../assets/splash.png')}
+      style={styles.backgroundImg}
+    >
+      <View style={styles.progressContainer}>
+        <Progress.Bar
+          progress={progress} 
+          width={150} 
+          height={15}
+          color="#FE51AA" 
+          unfilledColor="#fff" 
+          borderWidth={3} 
+          borderColor='#FCBF37'
+          borderRadius={20} 
+          animated={true} 
+        />
+      </View>
+      </ImageBackground>
   );
 };
 
