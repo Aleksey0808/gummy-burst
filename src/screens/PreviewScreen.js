@@ -45,7 +45,7 @@ const PreviewScreen = ({ navigation }) => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.navigate('Home');
+      navigation.navigate('Welcome');
     }, 6000);
 
     return () => clearTimeout(timer);
