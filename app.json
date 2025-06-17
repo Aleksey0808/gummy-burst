@@ -2,7 +2,7 @@
   "expo": {
     "name": "Gummy Burst",
     "slug": "gummyburst",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "default",
     "icon": "./assets/iconIos.png",
     "userInterfaceStyle": "light",
